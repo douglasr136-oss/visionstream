@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitação de Teste e Pacotes de Streaming</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d1117;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h1 {
+            color: #58a6ff;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: none;
+            background: #21262d;
+            color: white;
+        }
+        button {
+            background-color: #58a6ff;
+            color: white;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #1f6feb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Solicite seu Teste ou Pacote</h1>
+        <form id="streamForm">
+            <label>Nome:</label>
+            <input type="text" id="nome" required>
+
+            <label>WhatsApp:</label>
+            <input type="tel" id="whatsapp" required>
+
+            <label>Opção:</label>
+            <select id="opcao" required>
+                <option value="">Selecione</option>
+                <option value="teste2h">Teste 2 horas (Grátis)</option>
+                <option value="teste4h">Teste 4 horas (R$ 5,00)</option>
+                <option value="uno1m">Pacote Uno - 1 tela - R$ 25,00/mês</option>
+                <option value="duo1m">Pacote Duo - 2 telas - R$ 40,00/mês</option>
+                <option value="uno3m">Pacote Uno - 1 tela - R$ 70,00/3 meses</option>
+                <option value="duo3m">Pacote Duo - 2 telas - R$ 110,00/3 meses</option>
+                <option value="uno6m">Pacote Uno - 1 tela - R$ 130,00/6 meses</option>
+                <option value="duo6m">Pacote Duo - 2 telas - R$ 200,00/6 meses</option>
+                <option value="uno12m">Pacote Uno - 1 tela - R$ 250,00/ano</option>
+                <option value="duo12m">Pacote Duo - 2 telas - R$ 380,00/ano</option>
+            </select>
+
+            <label>Observações:</label>
+            <textarea id="obs"></textarea>
+
+            <button type="submit">Enviar Solicitação</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('streamForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var nome = document.getElementById('nome').value;
+            var whatsapp = document.getElementById('whatsapp').value;
+            var opcao = document.getElementById('opcao').options[document.getElementById('opcao').selectedIndex].text;
+            var obs = document.getElementById('obs').value;
+
+            var msg = "*Nova Solicitação de Streaming*%0A%0A" +
+                      "*Nome:* " + nome + "%0A" +
+                      "*WhatsApp:* " + whatsapp + "%0A" +
+                      "*Opção:* " + opcao + "%0A" +
+                      "*Observações:* " + obs + "%0A%0A" +
+                      "Pagamento via PIX - Liberação após envio do comprovante.";
+
+            window.open("https://wa.me/5599999999999?text=" + msg, "_blank");
+        });
+    </script>
+</body>
+</html>
